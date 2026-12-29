@@ -36,10 +36,11 @@ with the user's JDK. Check `<java.version>` of the target version in
 is higher than `1.8`, stop and ask: raising the Java baseline is a separate decision.
 
 Report current and target versions, then continue without waiting for confirmation.
-A dependency is up to date only if every reference to it is, apart from the exceptions
-below. Dependabot does not bump Rocker, and bumps only the root build, so check
-examples, tests and README too. Skip the commit for an up-to-date dependency. If nothing
-needs upgrading, report that and stop.
+A dependency is up to date only if every reference to it is. Versions pinned on purpose do
+not count: the exceptions below, and the versions that tests set to override the default.
+Dependabot does not bump Rocker, and bumps only the root build, so search the whole
+repository, not just the root build. Skip the commit for an up-to-date dependency. If
+nothing needs upgrading, report that and stop.
 
 ## 1. Commit: upgrade Rocker
 
@@ -50,7 +51,7 @@ with `git grep -nF '<old>'`, then update these four groups:
    `src/main/java/nu/studer/gradle/rocker/RockerExtension.java`.
 2. **Func test class** – the `version.set("…")` of the Kotlin DSL test in
    `src/test/groovy/nu/studer/gradle/rocker/RockerFuncTest.groovy`. It can lag behind the
-   default version, so searching for `<old>` may miss it.
+   default version, so searching for `<old>` may miss it. Upgrade it, although a test sets it.
    - Exception: the test `can set custom rocker version` stays on its old version,
      including its expected dependency output.
 3. **Examples** – `rocker { version … }` in `example/groovy` and `example/kotlin`.
