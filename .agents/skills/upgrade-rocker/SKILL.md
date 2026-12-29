@@ -37,7 +37,7 @@ is higher than `1.8`, stop and ask: raising the Java baseline is a separate deci
 
 Report current and target versions, then continue without waiting for confirmation.
 A dependency is up to date only if every reference to it is. Versions pinned on purpose do
-not count: see the exceptions below.
+not count: the exceptions below, and the versions that tests set to differ from the default.
 Dependabot does not bump Rocker, and bumps only the root build, so search the whole
 repository, not just the root build. Skip the commit for an up-to-date dependency. If
 nothing needs upgrading, report that and stop.
@@ -51,9 +51,10 @@ with `git grep -nF '<old>'`, then update these four groups:
    `src/main/java/nu/studer/gradle/rocker/RockerExtension.java`.
 2. **Func test class** – the `version.set("…")` of the Kotlin DSL test in
    `src/test/groovy/nu/studer/gradle/rocker/RockerFuncTest.groovy`. It can lag behind the
-   default version, so searching for `<old>` may miss it.
-   - Exception: the test `can set custom rocker version` stays on its old version,
-     including its expected dependency output.
+   default version, so searching for `<old>` may miss it. It is meant to follow the default,
+   not to differ from it.
+   - Exception: versions that a test sets to differ from the default stay as they are,
+     as in the test `can set custom rocker version` and its expected dependency output.
 3. **Examples** – `rocker { version … }` in `example/groovy` and `example/kotlin`.
    - Exception: `templates:<version>@Hello` in `example/remote_template` is a tag of this
      repository, not a Rocker version.
