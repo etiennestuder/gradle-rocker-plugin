@@ -19,7 +19,8 @@ Rocker version.
   pull request. Wait for the user only where this skill says to stop.
 - Do not change the version of gradle-rocker-plugin itself (`version` in `build.gradle`,
   `id 'nu.studer.rocker' version …` in examples and README). That belongs to release preparation.
-- Start a new branch `upgrade-rocker-<version>` from the freshly fetched `origin/main`.
+- Start a new branch `upgrade-rocker-<version>` from the freshly fetched `origin/main`. If
+  Rocker is up to date, name it `upgrade-develocity-<version>` instead.
 
 ## 0. Resolve the versions
 
@@ -62,14 +63,14 @@ with `git grep -nF '<old>'`, then update these four groups:
    - The `version = '…'` snippet.
    - The sentence `Since we declared to use version _…_ of the Rocker template engine`.
    - Changelog: on the top line, replace `TBD` or an earlier `Use Rocker …` sentence with
-     `Use Rocker <version> by default.` Keep its plugin version number and any other
-     text. Leave released entries alone.
+     `Use Rocker <version> by default.`, or append that sentence if there is neither.
+     Keep its plugin version number and any other text. Leave released entries alone.
 
 Check whether Rocker added, removed or changed compiler options or their defaults:
 
 ```bash
 gh api repos/fizzed/rocker/compare/v<old>...v<new> \
-  --jq '.files[] | select(.filename | test("RockerOptions|RockerConfiguration|JavaGeneratorMain")) | .filename, .patch'
+  --jq '.files[] | select(.filename | test("RockerOptions|RockerConfiguration|JavaGeneratorMain|JavaGeneratorRunnable")) | .filename, .patch'
 ```
 
 No output means there is no change. Report changes in the pull request body; exposing
@@ -117,7 +118,8 @@ it, stop and report it instead of opening the pull request.
 ## Pull request
 
 Commit messages: `Upgrade to Rocker <version>` and
-`Upgrade to Develocity Gradle plugin <version>`.
+`Upgrade to Develocity Gradle plugin <version>`. If `DEFAULT_VERSION` did not change, the
+first one is `Update references to Rocker <version>`.
 
 Push the branch and create the pull request without waiting for approval of the draft.
 Title it `The plugin uses Rocker <version> by default`. If `DEFAULT_VERSION` did not
